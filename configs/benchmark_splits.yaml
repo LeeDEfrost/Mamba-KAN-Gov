@@ -1,0 +1,34 @@
+steel_chronological:
+  method: "chronological_fraction"
+  train: 0.60
+  validation: 0.20
+  test: 0.20
+  leakage_policy: "no_future_information"
+
+source_weather_chronological:
+  method: "chronological_fraction"
+  train: 0.60
+  validation: 0.20
+  test: 0.20
+  leakage_policy: "no_future_information"
+
+pretrain_transfer_chronological:
+  method: "domain_aware"
+  pretrain:
+    datasets:
+      - bdg2
+      - buildingsbench
+      - smart_company_energy
+    train: 0.80
+    validation: 0.10
+    test: 0.10
+  target:
+    dataset: uci_steel
+    train_fraction_options:
+      - 0.01
+      - 0.05
+      - 0.10
+      - 0.20
+    validation: 0.20
+    test: 0.20
+  leakage_policy: "no_future_information"

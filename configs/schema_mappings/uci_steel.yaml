@@ -1,0 +1,81 @@
+dataset_id: uci_steel
+keep_unmapped: false
+raw_timestamp_columns:
+  - date
+  - timestamp
+timestamp_construction:
+  method: "parse_datetime_column"
+  datetime_column: "date"
+  fallback_columns:
+    - "timestamp"
+  timezone: "Asia/Seoul"
+entity:
+  entity_id: "daewoo_steel_gwangyang"
+  entity_type: "steel_plant_load"
+raw_to_standard:
+  Usage_kWh:
+    variable: "active_energy"
+    unit: "kWh"
+  usage_kwh:
+    variable: "active_energy"
+    unit: "kWh"
+  Lagging_Current_Reactive.Power_kVarh:
+    variable: "lagging_reactive_energy"
+    unit: "kVarh"
+  lagging_current_reactive_power_kvarh:
+    variable: "lagging_reactive_energy"
+    unit: "kVarh"
+  Leading_Current_Reactive_Power_kVarh:
+    variable: "leading_reactive_energy"
+    unit: "kVarh"
+  Leading_Current_Reactive.Power_kVarh:
+    variable: "leading_reactive_energy"
+    unit: "kVarh"
+  leading_current_reactive_power_kvarh:
+    variable: "leading_reactive_energy"
+    unit: "kVarh"
+  Lagging_Current_Power_Factor:
+    variable: "lagging_power_factor"
+    unit: "percent"
+  lagging_current_power_factor:
+    variable: "lagging_power_factor"
+    unit: "percent"
+  Leading_Current_Power_Factor:
+    variable: "leading_power_factor"
+    unit: "percent"
+  leading_current_power_factor:
+    variable: "leading_power_factor"
+    unit: "percent"
+  CO2(tCO2):
+    variable: "co2_emissions"
+    unit: "tCO2"
+  co2_tco2:
+    variable: "co2_emissions"
+    unit: "tCO2"
+  NSM:
+    variable: "seconds_from_midnight"
+    unit: "s"
+  nsm:
+    variable: "seconds_from_midnight"
+    unit: "s"
+  WeekStatus:
+    variable: "week_status"
+    unit: "category"
+  weekstatus:
+    variable: "week_status"
+    unit: "category"
+  Day_of_week:
+    variable: "day_of_week"
+    unit: "category"
+  day_of_week:
+    variable: "day_of_week"
+    unit: "category"
+  Load_Type:
+    variable: "load_type"
+    unit: "category"
+  load_type:
+    variable: "load_type"
+    unit: "category"
+quality_flags:
+  default: "observed"
+

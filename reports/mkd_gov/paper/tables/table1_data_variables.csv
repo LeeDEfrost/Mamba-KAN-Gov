@@ -1,0 +1,13 @@
+Variable category,Variable name,Unit,Source,Observed variable,Proxy variable,Derived variable
+Load,P_kW,kW,steel energy meter; P_kW = 4 * Usage_kWh,True,False,True
+Electrical,Q_eff_kVar,kVar,reactive energy meter difference,True,False,True
+Electrical,PF,percent,min lagging/leading power factor,True,False,True
+Emissions,CO2,tCO2,steel dataset,True,False,False
+Weather,temperature_c,degC,weather alignment,True,False,False
+Weather,relative_humidity_percent,percent,weather alignment,True,False,False
+Weather,solar_radiation_wh_m2,Wh/m2,weather alignment,True,False,False
+Weather,wind_speed_10m,m/s,weather alignment,True,False,False
+Renewable proxy,PV_proxy,unitless,weather-driven renewable proxy from solar radiation,False,True,True
+Renewable proxy,Wind_proxy,unitless,weather-driven renewable proxy from wind speed,False,True,True
+Stress scenario,gamma,unitless,"stress intensity, not actual penetration ratio",False,False,True
+Stress scenario,P_net_gamma_*,kW,renewable-proxy-driven net-load stress scenario,False,False,True

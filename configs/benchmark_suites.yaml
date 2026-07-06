@@ -1,0 +1,131 @@
+benchmark_a_steel_quality:
+  name: "Benchmark A - Steel Load Data Quality"
+  description: "Steel load data quality benchmark based on UCI Steel Industry Energy Consumption."
+  task_type:
+    - timestamp_validation
+    - missing_value_reconstruction
+    - outlier_detection
+    - physical_consistency_check
+  datasets:
+    - uci_steel
+  primary_dataset: uci_steel
+  target_frequency: "15min"
+  timezone_policy: "dataset_local_or_explicit_unknown"
+  output_dir: "data/processed/benchmark_a_steel_quality"
+  report_dir: "reports/benchmark_a_steel_quality"
+  schema_mapping: "configs/schema_mappings/uci_steel.yaml"
+  split_profile: "steel_chronological"
+  missingness_profiles:
+    - point_missing_light
+    - block_missing_medium
+    - communication_dropout_periodic
+    - sensor_channel_missing
+  anomaly_profiles:
+    - spike
+    - drop
+    - stuck_at_constant
+    - drift
+    - scaling_error
+  physical_constraints:
+    - steel_power_factor_bounds
+    - active_reactive_consistency
+    - non_negative_energy
+  expected_outputs:
+    - clean.parquet
+    - corrupted.parquet
+    - missing_mask.parquet
+    - anomaly_labels.parquet
+    - quality_profile.json
+    - benchmark_metadata.json
+
+benchmark_b_source_weather:
+  name: "Benchmark B - Renewable Source and Weather"
+  description: "Wind, solar, and weather benchmark for source-side data quality and time alignment."
+  task_type:
+    - source_weather_alignment
+    - spatial_missing_value_reconstruction
+    - renewable_outlier_detection
+    - forecast_actual_consistency
+    - weather_driven_event_detection
+  datasets:
+    - sdwpf
+    - nrel_solar_power
+    - era5_single_levels
+    - noaa_isd
+  primary_dataset: sdwpf
+  target_frequency: "1h"
+  timezone_policy: "convert_to_utc_when_possible"
+  output_dir: "data/processed/benchmark_b_source_weather"
+  report_dir: "reports/benchmark_b_source_weather"
+  split_profile: "source_weather_chronological"
+  missingness_profiles:
+    - point_missing_light
+    - block_missing_medium
+    - spatial_block_missing
+    - weather_station_dropout
+  anomaly_profiles:
+    - wind_power_spike
+    - wind_power_drop
+    - pv_forecast_residual_spike
+    - weather_sensor_drift
+    - timestamp_shift
+  physical_constraints:
+    - wind_power_capacity_bounds
+    - wind_speed_power_curve_envelope
+    - pv_capacity_factor_bounds
+    - irradiance_temperature_pv_consistency
+  expected_outputs:
+    - source_clean.parquet
+    - weather_clean.parquet
+    - source_weather_aligned.parquet
+    - corrupted.parquet
+    - missing_mask.parquet
+    - anomaly_labels.parquet
+    - benchmark_metadata.json
+
+benchmark_c_pretraining_transfer:
+  name: "Benchmark C - Pretraining and Transfer Learning"
+  description: "Large-scale load pretraining and transfer learning benchmark with UCI Steel as target domain."
+  task_type:
+    - masked_time_series_reconstruction
+    - load_representation_learning
+    - domain_adaptation
+    - few_shot_target_reconstruction
+    - anomaly_threshold_transfer
+  datasets:
+    - bdg2
+    - buildingsbench
+    - smart_company_energy
+    - uci_steel
+  pretraining_datasets:
+    - bdg2
+    - buildingsbench
+    - smart_company_energy
+  target_dataset: uci_steel
+  target_frequency: "1h"
+  timezone_policy: "convert_to_utc_when_possible"
+  output_dir: "data/processed/benchmark_c_pretraining_transfer"
+  report_dir: "reports/benchmark_c_pretraining_transfer"
+  split_profile: "pretrain_transfer_chronological"
+  missingness_profiles:
+    - point_missing_light
+    - block_missing_medium
+    - masked_reconstruction_random
+    - masked_reconstruction_block
+  anomaly_profiles:
+    - spike
+    - drop
+    - stuck_at_constant
+    - drift
+    - scaling_error
+  physical_constraints:
+    - non_negative_power
+    - meter_energy_continuity
+    - steel_power_factor_bounds
+  expected_outputs:
+    - pretrain_clean.parquet
+    - target_clean.parquet
+    - target_corrupted.parquet
+    - missing_mask.parquet
+    - anomaly_labels.parquet
+    - transfer_metadata.json

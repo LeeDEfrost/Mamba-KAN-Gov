@@ -1,0 +1,52 @@
+paper_level_result: true
+seeds: [0, 1, 2]
+device: auto
+output_root: outputs/mkd_gov/formal
+
+data:
+  features_path: data/processed/mkd_gov/mkd_features.parquet
+  injected_test_path: outputs/mkd_gov/features/anomaly_injected_test.parquet
+  labels_path: outputs/mkd_gov/features/injection_labels.parquet
+  events_path: outputs/mkd_gov/features/injection_events.parquet
+  masks_path: outputs/mkd_gov/features/missing_masks.npz
+  mask_metadata_path: outputs/mkd_gov/features/missing_mask_metadata.parquet
+
+mamba:
+  config_path: configs/mkd_gov_mamba.yaml
+  max_epochs: 100
+  early_stopping_patience: 10
+  gamma_values: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  sequence_length: 96
+  horizon: 1
+
+kan:
+  config_path: configs/mkd_gov_kan.yaml
+  max_epochs: 100
+  early_stopping_patience: 10
+
+fusion:
+  config_path: configs/mkd_gov_fusion.yaml
+  alphas: [0.5, 0.7, 0.9]
+  primary_alpha: 0.7
+
+diffusion:
+  config_path: configs/mkd_gov_diffusion.yaml
+  guided_config_path: configs/mkd_gov_guided_diffusion.yaml
+  physics_config_path: configs/mkd_gov_physics.yaml
+  max_epochs: 100
+  early_stopping_patience: 10
+  num_samples: 20
+
+physics:
+  pf_rho_primary: 0.5
+
+mad_baseline:
+  enabled: true
+  threshold_quantile: 0.995
+
+isolation_forest:
+  enabled: false
+  table_value: not_run_no_new_model_scope
+
+paper:
+  output_dir: reports/mkd_gov/paper

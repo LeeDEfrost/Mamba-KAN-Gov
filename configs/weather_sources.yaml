@@ -1,0 +1,17 @@
+era5_single_levels:
+  name: "ERA5 hourly data on single levels"
+  provider: "Copernicus Climate Data Store"
+  access_type: "registration_and_cds_api_required"
+  default_format: "netcdf"
+  temporal_resolution: "1h"
+  spatial_resolution: "0.25deg"
+  license: "CC-BY"
+  task_role: "Primary local weather reanalysis for UCI Steel weather-load alignment."
+
+noaa_isd:
+  name: "NOAA Integrated Surface Database"
+  provider: "NOAA NCEI"
+  access_type: "public_station_files"
+  temporal_resolution: "hourly_or_synoptic"
+  task_role: "Optional future station-observation validation source."
+  enabled_for_this_task: false

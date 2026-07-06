@@ -1,0 +1,20 @@
+uci_steel:
+  raw_dir: "${STEELPARK_DATA_ROOT}/raw/uci_steel"
+  interim_dir: "${STEELPARK_DATA_ROOT}/interim/uci_steel"
+  processed_dir: "${STEELPARK_DATA_ROOT}/processed/uci_steel"
+  required_files:
+    - "Steel_industry_data.csv"
+  optional_files: []
+
+era5_gwangyang:
+  raw_dir: "${STEELPARK_DATA_ROOT}/raw/era5_gwangyang"
+  interim_dir: "${STEELPARK_DATA_ROOT}/interim/era5_gwangyang"
+  processed_dir: "${STEELPARK_DATA_ROOT}/processed/era5_gwangyang"
+  required_files: []
+  optional_files:
+    - "era5_gwangyang_hourly.nc"
+    - "era5_gwangyang_hourly.parquet"
+
+benchmark_a_steel_weather:
+  processed_dir: "${STEELPARK_DATA_ROOT}/processed/benchmark_a_steel_weather"
+  report_dir: "${STEELPARK_DATA_ROOT}/reports/benchmark_a_steel_weather"

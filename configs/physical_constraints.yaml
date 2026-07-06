@@ -1,0 +1,80 @@
+steel_power_factor_bounds:
+  description: "Power factor should usually remain within [0, 100] percent."
+  variables:
+    - lagging_power_factor
+    - leading_power_factor
+  lower_bound: 0.0
+  upper_bound: 100.0
+  severity: "error"
+
+active_reactive_consistency:
+  description: "Active and reactive energy should be mutually consistent with power factor when both are available."
+  variables:
+    - active_energy
+    - lagging_reactive_energy
+    - leading_reactive_energy
+    - lagging_power_factor
+    - leading_power_factor
+  check_type: "derived_consistency"
+  tolerance: 0.10
+  severity: "warning"
+
+non_negative_energy:
+  description: "Energy consumption and generation should be non-negative unless explicitly modeled as signed power."
+  variables:
+    - active_energy
+    - lagging_reactive_energy
+    - leading_reactive_energy
+  lower_bound: 0.0
+  severity: "error"
+
+wind_power_capacity_bounds:
+  description: "Wind power must lie within physical capacity bounds after capacity normalization."
+  variables:
+    - wind_power
+    - wind_capacity
+  lower_bound: 0.0
+  upper_bound_variable: "wind_capacity"
+  severity: "error"
+
+wind_speed_power_curve_envelope:
+  description: "Wind power should be broadly consistent with wind speed and turbine power curve envelope."
+  variables:
+    - wind_speed
+    - wind_power
+  check_type: "envelope"
+  severity: "warning"
+
+pv_capacity_factor_bounds:
+  description: "PV capacity factor should generally lie within [0, 1.2] before strict clipping."
+  variables:
+    - pv_power_actual
+    - pv_capacity
+  lower_bound: 0.0
+  upper_bound_capacity_factor: 1.2
+  severity: "warning"
+
+irradiance_temperature_pv_consistency:
+  description: "PV output should be broadly consistent with irradiance and temperature."
+  variables:
+    - pv_power_actual
+    - ghi
+    - dni
+    - dhi
+    - temperature
+  check_type: "weather_power_consistency"
+  severity: "warning"
+
+non_negative_power:
+  description: "Unsigned load and generation power should be non-negative."
+  variables:
+    - power
+    - electricity
+    - load
+  lower_bound: 0.0
+  severity: "warning"
+
+meter_energy_continuity:
+  description: "Meter readings should not show impossible discontinuities under normal operation."
+  check_type: "temporal_continuity"
+  severity: "warning"

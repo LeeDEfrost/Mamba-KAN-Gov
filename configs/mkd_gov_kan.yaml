@@ -1,0 +1,41 @@
+seed: 20260705
+
+inputs:
+  numeric:
+    - temperature_c
+    - relative_humidity_percent
+    - wind_speed_10m
+    - solar_radiation_wh_m2
+    - PV_proxy
+    - Wind_proxy
+    - hour_sin
+    - hour_cos
+    - month_sin
+    - month_cos
+    - is_weekend
+    - mamba_pred_target
+  load_type_categories:
+    - Light_Load
+    - Medium_Load
+    - Maximum_Load
+  weekstatus_categories:
+    - Weekday
+    - Weekend
+
+model:
+  n_knots: 16
+  batch_size: 512
+  learning_rate: 0.01
+  max_epochs: 100
+  early_stopping_patience: 10
+  loss: huber
+  lambda_sparse: 0.0001
+  lambda_smooth: 0.001
+
+scoring:
+  threshold_quantile: 0.995
+  groupby:
+    - Load_Type
+    - hour_of_day
+  fallback_groupby:
+    - hour_of_day

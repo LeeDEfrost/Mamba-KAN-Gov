@@ -1,0 +1,48 @@
+dataset_id: era5_single_levels
+keep_unmapped: false
+raw_timestamp_columns:
+  - time
+  - timestamp
+timestamp_construction:
+  method: "parse_datetime_column"
+  datetime_column: "time"
+  fallback_columns:
+    - "timestamp"
+  timezone: "UTC"
+entity:
+  entity_id_template: "era5_{latitude}_{longitude}"
+  entity_type: "weather_grid_cell"
+location:
+  latitude_column: "latitude"
+  longitude_column: "longitude"
+raw_to_standard:
+  latitude:
+    variable: "latitude"
+    unit: "degree"
+  longitude:
+    variable: "longitude"
+    unit: "degree"
+  u10:
+    variable: "wind_u_10m"
+    unit: "m/s"
+  v10:
+    variable: "wind_v_10m"
+    unit: "m/s"
+  t2m:
+    variable: "temperature_2m"
+    unit: "K"
+  sp:
+    variable: "surface_pressure"
+    unit: "Pa"
+  tcc:
+    variable: "total_cloud_cover"
+    unit: "fraction"
+  tp:
+    variable: "total_precipitation"
+    unit: "m"
+  ssrd:
+    variable: "surface_solar_radiation_downwards"
+    unit: "J/m2"
+quality_flags:
+  default: "observed"
+

@@ -1,0 +1,50 @@
+dataset_id: smart_company_energy
+keep_unmapped: false
+raw_timestamp_columns:
+  - timestamp
+  - datetime
+timestamp_construction:
+  method: "parse_datetime_column"
+  datetime_column: "timestamp"
+  fallback_columns:
+    - "datetime"
+  timezone: "dataset_local_or_explicit_unknown"
+entity:
+  entity_id_column: "meter_id"
+  entity_type: "commercial_or_industrial_meter"
+metadata_columns:
+  zone_id_column: "zone_id"
+  asset_id_column: "asset_id"
+raw_to_standard:
+  meter_id:
+    variable: "meter_id"
+    unit: "category"
+  zone_id:
+    variable: "zone_id"
+    unit: "category"
+  asset_id:
+    variable: "asset_id"
+    unit: "category"
+  electricity_consumption:
+    variable: "electricity_consumption"
+    unit: "kWh"
+  power:
+    variable: "power"
+    unit: "kW"
+  pv_generation:
+    variable: "pv_generation"
+    unit: "kW"
+  chp_generation:
+    variable: "chp_generation"
+    unit: "kW"
+  temperature:
+    variable: "temperature"
+    unit: "degC"
+  humidity:
+    variable: "humidity"
+    unit: "percent"
+  issue_label:
+    variable: "issue_label"
+    unit: "category"
+quality_flags:
+  default: "observed"

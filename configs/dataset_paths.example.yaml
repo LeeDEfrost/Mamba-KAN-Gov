@@ -1,0 +1,71 @@
+uci_steel:
+  raw_dir: "data/raw/uci_steel"
+  interim_dir: "data/interim/uci_steel"
+  processed_dir: "data/processed/uci_steel"
+  required_files:
+    - "Steel_industry_data.csv"
+  optional_files:
+    - "uci_steel_normalized.parquet"
+
+sdwpf:
+  raw_dir: "data/raw/sdwpf"
+  interim_dir: "data/interim/sdwpf"
+  processed_dir: "data/processed/sdwpf"
+  required_files:
+    - "wtbdata_245days.csv"
+  optional_files:
+    - "sdwpf_turbine_location.csv"
+
+nrel_solar_power:
+  raw_dir: "data/raw/nrel_solar_power"
+  interim_dir: "data/interim/nrel_solar_power"
+  processed_dir: "data/processed/nrel_solar_power"
+  required_files: []
+  optional_files:
+    - "actual_5min_sample.csv"
+    - "day_ahead_forecast_sample.csv"
+
+era5_single_levels:
+  raw_dir: "data/raw/era5_single_levels"
+  interim_dir: "data/interim/era5_single_levels"
+  processed_dir: "data/processed/era5_single_levels"
+  required_files: []
+  optional_files:
+    - "era5_sample.nc"
+    - "era5_sample.parquet"
+
+noaa_isd:
+  raw_dir: "data/raw/noaa_isd"
+  interim_dir: "data/interim/noaa_isd"
+  processed_dir: "data/processed/noaa_isd"
+  required_files: []
+  optional_files:
+    - "isd_station_sample.csv"
+
+bdg2:
+  raw_dir: "data/raw/bdg2"
+  interim_dir: "data/interim/bdg2"
+  processed_dir: "data/processed/bdg2"
+  required_files: []
+  optional_files:
+    - "meters_cleaned.csv"
+    - "metadata.csv"
+    - "weather.csv"
+
+buildingsbench:
+  raw_dir: "data/raw/buildingsbench"
+  interim_dir: "data/interim/buildingsbench"
+  processed_dir: "data/processed/buildingsbench"
+  required_files: []
+  optional_files:
+    - "benchmark_sample.parquet"
+
+smart_company_energy:
+  raw_dir: "data/raw/smart_company_energy"
+  interim_dir: "data/interim/smart_company_energy"
+  processed_dir: "data/processed/smart_company_energy"
+  required_files: []
+  optional_files:
+    - "energy_sample.csv"
+    - "weather_sample.csv"
+    - "issue_labels.csv"

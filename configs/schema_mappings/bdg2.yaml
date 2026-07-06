@@ -1,0 +1,35 @@
+dataset_id: bdg2
+keep_unmapped: false
+raw_timestamp_columns:
+  - timestamp
+timestamp_construction:
+  method: "parse_datetime_column"
+  datetime_column: "timestamp"
+  timezone: "dataset_local_or_explicit_unknown"
+entity:
+  entity_id_column: "building_id"
+  entity_type: "building_load"
+metadata_columns:
+  meter_id_column: "meter"
+  building_type_column: "primary_use"
+  site_id_column: "site_id"
+  weather_station_id_column: "site_id"
+raw_to_standard:
+  meter_reading:
+    variable: "electricity_meter_reading"
+    unit: "kWh"
+  electricity:
+    variable: "electricity_meter_reading"
+    unit: "kWh"
+  primary_use:
+    variable: "building_type"
+    unit: "category"
+  site_id:
+    variable: "site_id"
+    unit: "category"
+  meter:
+    variable: "meter_id"
+    unit: "category"
+quality_flags:
+  default: "observed"
+

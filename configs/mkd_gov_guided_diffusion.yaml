@@ -1,0 +1,68 @@
+seed: 20260705
+
+data:
+  features_path: data/processed/mkd_gov/mkd_features.parquet
+  masks_path: outputs/mkd_gov/features/missing_masks.npz
+  mask_metadata_path: outputs/mkd_gov/features/missing_mask_metadata.parquet
+  target_variables:
+    - P_kW
+    - Q_eff_kVar
+    - PF
+    - CO2
+    - temperature_c
+    - solar_radiation_wh_m2
+    - wind_speed_10m
+    - PV_proxy
+    - Wind_proxy
+
+guidance:
+  gamma: 0.0
+  core_variables:
+    - P_kW
+    - Q_eff_kVar
+    - PF
+    - CO2
+  fill_strategy: forward_fill_train_median
+  mamba_checkpoint: outputs/mkd_gov/checkpoints/mamba_gamma_0_0.pt
+  kan_config: configs/mkd_gov_kan.yaml
+  kan_checkpoint_dir: outputs/mkd_gov/checkpoints
+  fused_timestamp_scores: outputs/mkd_gov/anomaly_scores/mamba_kan_fused_timestamp_scores.parquet
+  primary_alpha: 0.7
+  primary_method: Mamba+KAN
+  predicted_repair_project_variables:
+    - P_kW
+    - Q_eff_kVar
+    - PF
+    - CO2
+  mamba_output: outputs/mkd_gov/features/guided_conditions_mamba.npz
+  mamba_kan_output: outputs/mkd_gov/features/guided_conditions_mamba_kan.npz
+  report: outputs/mkd_gov/reports/guided_condition_acceptance_report.md
+
+window:
+  length: 672
+  stride_train: 8
+  stride_eval: 1
+
+model:
+  hidden_dim: 64
+  time_embedding_dim: 64
+  n_layers: 4
+  dropout: 0.1
+
+diffusion:
+  num_steps: 50
+  beta_schedule: linear
+  num_samples: 20
+
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  max_epochs: 100
+  early_stopping_patience: 10
+  loss: diffusion_noise_plus_masked_l1
+  lambda_rec: 0.1
+
+evaluation:
+  point_estimate: median
+  interval_lower: 0.05
+  interval_upper: 0.95

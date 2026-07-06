@@ -1,0 +1,6 @@
+Anomaly type,RootCauseCoverage,ExplainAcc@1,ExplainAcc@3,Stability@3,R2 residual explanation
+block,1.0,0.0,0.0,,0.0521596481303077
+load_type_context,1.0,0.3865131578947368,0.9660087719298246,,0.0521596481303077
+pf_electrical_inconsistency,1.0,0.0,0.0,,0.0521596481303077
+point,1.0,0.0,0.0,,0.0521596481303077
+renewable_proxy_coupling,1.0,0.015625,0.421875,,0.0521596481303077

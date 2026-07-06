@@ -1,0 +1,38 @@
+seed: 20260705
+
+data:
+  features_path: data/processed/mkd_gov/mkd_features.parquet
+  input_results:
+    Diffusion-only: outputs/mkd_gov/imputation_results/diffusion_only_guided_masks.parquet
+    Mamba-guided: outputs/mkd_gov/imputation_results/mamba_guided_diffusion.parquet
+    Mamba-KAN-guided: outputs/mkd_gov/imputation_results/mamba_kan_guided_diffusion.parquet
+
+projection:
+  bounds_enabled: true
+  proxy_recompute_enabled: true
+  ramp_projection_enabled: true
+  pf_projection_enabled: true
+  pf_rho_primary: 0.5
+  pf_rho_values: [0.0, 0.25, 0.5, 1.0]
+  proxy_tolerance: 1.0e-6
+  epsilon: 1.0e-9
+
+train_quantiles:
+  solar_radiation_q: 0.99
+  ramp_q: 0.99
+  pf_error_q: 0.95
+
+outputs:
+  result_dir: outputs/mkd_gov/imputation_results
+  table_dir: outputs/mkd_gov/tables
+  report_dir: outputs/mkd_gov/reports
+  projected_results:
+    Diffusion-only: diffusion_only_projected.parquet
+    Mamba-guided: mamba_guided_diffusion_projected.parquet
+    Mamba-KAN-guided: mamba_kan_guided_diffusion_projected.parquet
+  tables:
+    before_after: table_physics_metrics_before_after_projection.csv
+    ablation_by_method: table_projection_ablation_by_method.csv
+    by_mask_type: table_projection_by_mask_type.csv
+    by_variable: table_projection_by_variable.csv
+  report: physical_projection_acceptance_report.md

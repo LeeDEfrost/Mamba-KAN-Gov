@@ -1,0 +1,24 @@
+benchmark_id: "benchmark_a_steel_weather"
+load_dataset: "uci_steel"
+weather_dataset: "era5_gwangyang"
+site_id: "uci_steel_gwangyang"
+
+load_frequency: "15min"
+weather_frequency: "1h"
+aligned_frequency: "15min"
+timezone: "Asia/Seoul"
+
+alignment:
+  method: "left_join_load_to_weather"
+  weather_resampling_to_15min: "forward_fill_within_1h"
+  max_weather_gap: "3h"
+  flag_missing_weather: true
+  preserve_original_weather_timestamp: true
+
+outputs:
+  clean_load_long: "${STEELPARK_DATA_ROOT}/processed/benchmark_a_steel_quality/clean_long.parquet"
+  weather_hourly: "${STEELPARK_DATA_ROOT}/processed/era5_gwangyang/era5_gwangyang_hourly.parquet"
+  aligned_wide: "${STEELPARK_DATA_ROOT}/processed/benchmark_a_steel_weather/steel_weather_aligned_wide.parquet"
+  aligned_long: "${STEELPARK_DATA_ROOT}/processed/benchmark_a_steel_weather/steel_weather_aligned_long.parquet"
+  metadata: "${STEELPARK_DATA_ROOT}/processed/benchmark_a_steel_weather/benchmark_metadata.json"
+  report: "${STEELPARK_DATA_ROOT}/reports/benchmark_a_steel_weather/alignment_report.md"

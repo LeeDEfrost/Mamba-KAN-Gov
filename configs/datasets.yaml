@@ -1,0 +1,860 @@
+version: 2
+datasets:
+  uci_steel:
+    name: "UCI Steel Industry Energy Consumption"
+    domain: "steel_load"
+    priority: "immediate_algorithm_benchmark"
+    primary_url: "https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption"
+    secondary_urls:
+      - "https://archive.ics.uci.edu/static/public/851/steel+industry+energy+consumption.zip"
+    doi: "10.24432/C52G8C"
+    license: "CC BY 4.0"
+    access_type: "direct_download"
+    expected_time_resolution: "15 min"
+    spatial_scope: "Single steel industry site, South Korea"
+    expected_variables:
+      - "electricity consumption"
+      - "reactive power"
+      - "power factor"
+      - "CO2"
+      - "load type"
+    task1_relevance: "Small direct steel-load benchmark for missing-value reconstruction, outlier screening, and time alignment tests."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: true
+    has_equipment_metadata: false
+    default_download: true
+    max_default_download_size_mb: 200
+    local_status: "not_attempted"
+    notes: "Official UCI repository entry; use as the first real download target."
+  korean_manufacturing_dr:
+    name: "South Korean manufacturing factories electricity consumption and demand response participation"
+    domain: "industrial_load"
+    priority: "immediate_algorithm_benchmark"
+    primary_url: ""
+    secondary_urls: []
+    doi: ""
+    license: "Unknown - verify before use"
+    access_type: "unknown"
+    expected_time_resolution: "Unknown"
+    spatial_scope: "South Korean manufacturing factories"
+    expected_variables:
+      - "electricity consumption"
+      - "demand response participation"
+    task1_relevance: "Potential industrial-load benchmark, but the primary source and license were not verified."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: true
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "blocked"
+    notes: "Blocked until an official DOI, institutional landing page, and license are verified."
+  eweld:
+    name: "EWELD: Large-scale industrial and commercial load dataset in extreme weather events"
+    domain: "industrial_load"
+    priority: "immediate_algorithm_benchmark"
+    primary_url: ""
+    secondary_urls: []
+    doi: ""
+    license: "Unknown - verify before use"
+    access_type: "unknown"
+    expected_time_resolution: "Unknown"
+    spatial_scope: "Industrial and commercial loads"
+    expected_variables:
+      - "electric load"
+      - "weather event labels"
+    task1_relevance: "High-value candidate for outlier and event-aware reconstruction if the official source is confirmed."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: true
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "blocked"
+    notes: "Blocked until the official EWELD source, license, and download conditions are verified."
+  china_industrial_park_load:
+    name: "High-resolution electric power load data of an industrial park with multiple types of buildings in China"
+    domain: "industrial_park_load"
+    priority: "immediate_algorithm_benchmark"
+    primary_url: ""
+    secondary_urls: []
+    doi: ""
+    license: "Unknown - verify before use"
+    access_type: "unknown"
+    expected_time_resolution: "Unknown high-resolution interval"
+    spatial_scope: "Industrial park in China"
+    expected_variables:
+      - "building electricity load"
+      - "industrial park electricity load"
+    task1_relevance: "Candidate for heterogeneous industrial-park source/load alignment after source verification."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "blocked"
+    notes: "Blocked until official source, DOI, and license are verified."
+  spark_karlsruhe:
+    name: "SPARK Karlsruhe high-resolution industrial production energy data"
+    domain: "industrial_load"
+    priority: "immediate_algorithm_benchmark"
+    primary_url: ""
+    secondary_urls: []
+    doi: ""
+    license: "Unknown - verify before use"
+    access_type: "unknown"
+    expected_time_resolution: "Unknown high-resolution interval"
+    spatial_scope: "Karlsruhe industrial production setting"
+    expected_variables:
+      - "industrial energy consumption"
+      - "production process signals"
+    task1_relevance: "Potential asset-level benchmark for production-driven anomalies and missingness."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "blocked"
+    notes: "Blocked until a primary institutional source and license are verified."
+  hipe:
+    name: "HIPE high-resolution industrial production energy dataset"
+    domain: "industrial_load"
+    priority: "immediate_algorithm_benchmark"
+    primary_url: ""
+    secondary_urls: []
+    doi: ""
+    license: "Unknown - verify before use"
+    access_type: "unknown"
+    expected_time_resolution: "Unknown high-resolution interval"
+    spatial_scope: "Industrial production process"
+    expected_variables:
+      - "industrial energy consumption"
+      - "equipment measurements"
+    task1_relevance: "Potential high-resolution benchmark for constant runs, outliers, and equipment-level alignment."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "blocked"
+    notes: "Blocked until official DOI/source and access terms are verified."
+  german_28_companies:
+    name: "Electricity consumption of 28 German companies in 15-min resolution"
+    domain: "industrial_load"
+    priority: "immediate_algorithm_benchmark"
+    primary_url: ""
+    secondary_urls: []
+    doi: ""
+    license: "Unknown - verify before use"
+    access_type: "unknown"
+    expected_time_resolution: "15 min"
+    spatial_scope: "Twenty-eight German companies"
+    expected_variables:
+      - "electricity consumption"
+    task1_relevance: "Candidate multi-entity industrial-load benchmark for missingness and cross-entity alignment."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "blocked"
+    notes: "Blocked until official source, license, and access type are verified."
+  manufacturing_asset_level_15min:
+    name: "Open Industrial Energy Dataset with Asset-Level Measurements and High-Coverage 15-Minute Aggregates from a Manufacturing Facility"
+    domain: "industrial_load"
+    priority: "immediate_algorithm_benchmark"
+    primary_url: ""
+    secondary_urls: []
+    doi: ""
+    license: "Unknown - verify before use"
+    access_type: "unknown"
+    expected_time_resolution: "15 min plus asset-level measurements"
+    spatial_scope: "Manufacturing facility"
+    expected_variables:
+      - "asset-level energy"
+      - "aggregate facility energy"
+    task1_relevance: "Candidate asset-to-aggregate benchmark for alignment and reconstruction once verified."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "blocked"
+    notes: "Blocked until official DOI/source and license are verified."
+  arpae_perform:
+    name: "ARPA-E PERFORM datasets"
+    domain: "renewable_generation"
+    priority: "source_renewable_weather_benchmark"
+    primary_url: "https://arpa-e.energy.gov/technologies/programs/perform"
+    secondary_urls: []
+    doi: ""
+    license: "See ARPA-E or dataset-specific terms"
+    access_type: "manual_download"
+    expected_time_resolution: "Dataset-specific"
+    spatial_scope: "Power systems reliability and renewable integration studies"
+    expected_variables:
+      - "renewable generation"
+      - "grid operating variables"
+      - "weather-linked scenarios"
+    task1_relevance: "Candidate source-side benchmark for renewable-generation uncertainty and alignment."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_manual"
+    notes: "Program page verified; dataset-specific download and license details require manual source selection."
+  nrel_wind_toolkit:
+    name: "NREL WIND Toolkit"
+    domain: "renewable_generation"
+    priority: "source_renewable_weather_benchmark"
+    primary_url: "https://www.nrel.gov/grid/wind-toolkit.html"
+    secondary_urls:
+      - "https://developer.nrel.gov/docs/wind/wind-toolkit/"
+    doi: ""
+    license: "See NREL data terms"
+    access_type: "api_key_required"
+    expected_time_resolution: "5 min"
+    spatial_scope: "United States wind resource grid"
+    expected_variables:
+      - "wind speed"
+      - "wind direction"
+      - "power"
+      - "meteorology"
+    task1_relevance: "Large source-side wind benchmark for time alignment and synthetic missingness experiments."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_requires_credentials"
+    notes: "Do not download by default; API/data access setup is required and data volume can be large."
+  nrel_nsrdb:
+    name: "NREL National Solar Radiation Database"
+    domain: "weather"
+    priority: "source_renewable_weather_benchmark"
+    primary_url: "https://developer.nrel.gov/docs/solar/nsrdb/"
+    secondary_urls:
+      - "https://nsrdb.nrel.gov/"
+    doi: ""
+    license: "See NREL NSRDB terms"
+    access_type: "api_key_required"
+    expected_time_resolution: "30 min or hourly depending on product"
+    spatial_scope: "Solar resource coverage for multiple regions"
+    expected_variables:
+      - "global horizontal irradiance"
+      - "direct normal irradiance"
+      - "diffuse horizontal irradiance"
+      - "temperature"
+      - "wind speed"
+    task1_relevance: "Solar/weather source benchmark for PV-load alignment and missing-value reconstruction."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_requires_credentials"
+    notes: "Do not download by default; API key is required."
+  pvdaq:
+    name: "PVDAQ"
+    domain: "renewable_generation"
+    priority: "source_renewable_weather_benchmark"
+    primary_url: "https://data.openei.org/submissions/4568"
+    secondary_urls:
+      - "https://www.nrel.gov/grid/solar-power-data.html"
+    doi: ""
+    license: "See OEDI/NREL dataset terms"
+    access_type: "manual_download"
+    expected_time_resolution: "System-specific high-resolution PV time series"
+    spatial_scope: "PV systems in the United States"
+    expected_variables:
+      - "PV power"
+      - "irradiance"
+      - "weather"
+      - "system metadata"
+    task1_relevance: "PV generation benchmark for source-side outliers, gaps, and weather alignment."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_manual"
+    notes: "Metadata only until specific systems and file sizes are selected."
+  era5_single_levels:
+    name: "ERA5 hourly single-level reanalysis"
+    domain: "weather"
+    priority: "source_renewable_weather_benchmark"
+    primary_url: "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"
+    secondary_urls: []
+    doi: "10.24381/cds.adbb2d47"
+    license: "Copernicus free and open data license"
+    access_type: "registration_required"
+    expected_time_resolution: "Hourly"
+    spatial_scope: "Global reanalysis grid"
+    expected_variables:
+      - "temperature"
+      - "wind components"
+      - "surface solar radiation"
+      - "pressure"
+    task1_relevance: "Weather benchmark for renewable/load alignment and climate-event context."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_manual"
+    notes: "Requires CDS account/workflow; do not download by default."
+  noaa_isd:
+    name: "NOAA Integrated Surface Database"
+    domain: "weather"
+    priority: "source_renewable_weather_benchmark"
+    primary_url: "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database"
+    secondary_urls: []
+    doi: ""
+    license: "NOAA public data terms"
+    access_type: "direct_download"
+    expected_time_resolution: "Hourly and sub-hourly station observations"
+    spatial_scope: "Global weather stations"
+    expected_variables:
+      - "temperature"
+      - "wind speed"
+      - "wind direction"
+      - "pressure"
+      - "precipitation"
+    task1_relevance: "Weather-station source for renewable/load alignment and local anomaly context."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: true
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_large"
+    notes: "Large station archive; select stations and years before download."
+  opsd_renewable_power_plants:
+    name: "OPSD renewable power plants"
+    domain: "metadata_topology"
+    priority: "knowledge_graph_metadata"
+    primary_url: "https://data.open-power-system-data.org/renewable_power_plants/"
+    secondary_urls:
+      - "https://open-power-system-data.org/"
+    doi: ""
+    license: "See OPSD package license"
+    access_type: "direct_download"
+    expected_time_resolution: "Static asset metadata"
+    spatial_scope: "European renewable power plants"
+    expected_variables:
+      - "plant capacity"
+      - "technology"
+      - "location"
+      - "commissioning metadata"
+    task1_relevance: "Asset metadata for source-side renewable entity mapping, not a load time-series benchmark."
+    supports_outlier_detection: false
+    supports_missing_value_reconstruction: false
+    supports_time_alignment: false
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "metadata_only"
+    notes: "Useful for later knowledge-graph construction; not downloaded by default."
+  emhires:
+    name: "EMHIRES wind and solar generation time series"
+    domain: "renewable_generation"
+    priority: "source_renewable_weather_benchmark"
+    primary_url: "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/getting-started-pvgis/pvgis-data-download/emhires-dataset_en"
+    secondary_urls: []
+    doi: ""
+    license: "See European Commission JRC terms"
+    access_type: "direct_download"
+    expected_time_resolution: "Hourly"
+    spatial_scope: "European countries and bidding zones"
+    expected_variables:
+      - "wind generation"
+      - "solar generation"
+    task1_relevance: "Renewable source-side time series for alignment and missingness experiments."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_large"
+    notes: "Potentially large regional time-series package; download only after selecting scope."
+  renewables_ninja:
+    name: "Renewables.ninja"
+    domain: "renewable_generation"
+    priority: "source_renewable_weather_benchmark"
+    primary_url: "https://www.renewables.ninja/"
+    secondary_urls:
+      - "https://www.renewables.ninja/documentation"
+    doi: ""
+    license: "See Renewables.ninja terms"
+    access_type: "registration_required"
+    expected_time_resolution: "Hourly"
+    spatial_scope: "Location-specific simulated wind and PV generation"
+    expected_variables:
+      - "simulated wind power"
+      - "simulated PV power"
+      - "weather-derived generation"
+    task1_relevance: "Synthetic source-side renewable benchmark for time alignment and reconstruction scenarios."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_manual"
+    notes: "Registration and terms review required; do not download by default."
+  pjm_data_miner_2:
+    name: "PJM Data Miner 2"
+    domain: "grid_operation"
+    priority: "grid_operation_reference"
+    primary_url: "https://www.pjm.com/markets-and-operations/etools/data-miner-2"
+    secondary_urls:
+      - "https://dataminer2.pjm.com/"
+    doi: ""
+    license: "See PJM data terms"
+    access_type: "direct_download"
+    expected_time_resolution: "5 min, hourly, and market-product-specific"
+    spatial_scope: "PJM regional transmission organization"
+    expected_variables:
+      - "load"
+      - "generation"
+      - "prices"
+      - "forecasts"
+    task1_relevance: "Grid-operation reference for source/load alignment and regional benchmark context."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "metadata_only"
+    notes: "Metadata only; select endpoints and date ranges before downloading."
+  caiso_oasis_todays_outlook:
+    name: "CAISO OASIS and Today's Outlook"
+    domain: "grid_operation"
+    priority: "grid_operation_reference"
+    primary_url: "https://oasis.caiso.com/mrioasis/logon.do"
+    secondary_urls:
+      - "https://www.caiso.com/TodaysOutlook/Pages/default.aspx"
+    doi: ""
+    license: "See CAISO data terms"
+    access_type: "direct_download"
+    expected_time_resolution: "5 min, hourly, and market-product-specific"
+    spatial_scope: "California ISO"
+    expected_variables:
+      - "load"
+      - "renewables"
+      - "supply"
+      - "demand"
+      - "prices"
+    task1_relevance: "Grid-operation context for renewable/load alignment and regional anomaly reference."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "metadata_only"
+    notes: "Metadata only; choose specific OASIS reports and date ranges before download."
+  ercot_grid_data:
+    name: "ERCOT wind, solar, and load products"
+    domain: "grid_operation"
+    priority: "grid_operation_reference"
+    primary_url: "https://www.ercot.com/gridmktinfo"
+    secondary_urls:
+      - "https://www.ercot.com/gridinfo/load"
+    doi: ""
+    license: "See ERCOT data terms"
+    access_type: "manual_download"
+    expected_time_resolution: "5 min, 15 min, hourly, and product-specific"
+    spatial_scope: "ERCOT Texas interconnection"
+    expected_variables:
+      - "load"
+      - "wind generation"
+      - "solar generation"
+      - "forecasts"
+    task1_relevance: "Regional grid benchmark for renewable/load alignment and source-side anomalies."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_manual"
+    notes: "Metadata only; ERCOT products must be selected manually."
+  eia_hourly_grid_monitor:
+    name: "EIA Hourly Electric Grid Monitor"
+    domain: "grid_operation"
+    priority: "grid_operation_reference"
+    primary_url: "https://www.eia.gov/electricity/gridmonitor/"
+    secondary_urls:
+      - "https://www.eia.gov/opendata/"
+    doi: ""
+    license: "U.S. government public data; verify API terms"
+    access_type: "api_key_required"
+    expected_time_resolution: "Hourly"
+    spatial_scope: "United States balancing authorities"
+    expected_variables:
+      - "demand"
+      - "net generation"
+      - "interchange"
+      - "regional load"
+    task1_relevance: "Regional load/source benchmark for time alignment and missingness experiments."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_requires_credentials"
+    notes: "API key and endpoint/date-range selection required for scripted access."
+  entsoe_transparency:
+    name: "ENTSO-E Transparency Platform"
+    domain: "grid_operation"
+    priority: "grid_operation_reference"
+    primary_url: "https://transparency.entsoe.eu/"
+    secondary_urls: []
+    doi: ""
+    license: "See ENTSO-E Transparency Platform terms"
+    access_type: "api_key_required"
+    expected_time_resolution: "Hourly, 15 min, and product-specific"
+    spatial_scope: "European transmission system operators"
+    expected_variables:
+      - "load"
+      - "generation"
+      - "renewable generation"
+      - "prices"
+    task1_relevance: "European grid-operation benchmark for multi-source alignment."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_requires_credentials"
+    notes: "API token required; do not download by default."
+  aemo_nem_data:
+    name: "AEMO NEM data"
+    domain: "grid_operation"
+    priority: "grid_operation_reference"
+    primary_url: "https://aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem"
+    secondary_urls: []
+    doi: ""
+    license: "See AEMO data terms"
+    access_type: "direct_download"
+    expected_time_resolution: "5 min, 30 min, and product-specific"
+    spatial_scope: "Australian National Electricity Market"
+    expected_variables:
+      - "load"
+      - "dispatch"
+      - "generation"
+      - "prices"
+    task1_relevance: "Grid-operation benchmark for alignment and missingness over market data products."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_large"
+    notes: "Large public archive; choose products and intervals before download."
+  nyiso_public_load_market:
+    name: "NYISO public load and market data"
+    domain: "grid_operation"
+    priority: "grid_operation_reference"
+    primary_url: "https://www.nyiso.com/load-data"
+    secondary_urls:
+      - "https://www.nyiso.com/energy-market-operational-data"
+    doi: ""
+    license: "See NYISO data terms"
+    access_type: "direct_download"
+    expected_time_resolution: "Hourly and market-product-specific"
+    spatial_scope: "New York ISO"
+    expected_variables:
+      - "load"
+      - "prices"
+      - "forecasts"
+    task1_relevance: "Public regional load benchmark for time alignment and reconstruction tests."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "metadata_only"
+    notes: "Metadata only; date ranges and products should be selected before download."
+  iso_ne_public_load_price:
+    name: "ISO-NE public load and price data"
+    domain: "grid_operation"
+    priority: "grid_operation_reference"
+    primary_url: "https://www.iso-ne.com/isoexpress/web/reports/load-and-demand"
+    secondary_urls:
+      - "https://www.iso-ne.com/isoexpress/web/reports/pricing"
+    doi: ""
+    license: "See ISO-NE data terms"
+    access_type: "direct_download"
+    expected_time_resolution: "Hourly and market-product-specific"
+    spatial_scope: "New England ISO"
+    expected_variables:
+      - "load"
+      - "demand"
+      - "prices"
+    task1_relevance: "Regional public load benchmark for alignment and missing-value experiments."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "metadata_only"
+    notes: "Metadata only; select report endpoints and date ranges before download."
+  fied:
+    name: "FIED: Foundational Industrial Energy Dataset"
+    domain: "metadata_topology"
+    priority: "knowledge_graph_metadata"
+    primary_url: "https://github.com/NREL/foundational-industry-energy-data"
+    secondary_urls: []
+    doi: ""
+    license: "See repository license and source-data terms"
+    access_type: "direct_download"
+    expected_time_resolution: "Facility and asset metadata, not primary time series"
+    spatial_scope: "United States industrial facilities"
+    expected_variables:
+      - "facility metadata"
+      - "industrial sector"
+      - "energy attributes"
+    task1_relevance: "Useful for later source-load knowledge graph construction, not immediate time-series reconstruction."
+    supports_outlier_detection: false
+    supports_missing_value_reconstruction: false
+    supports_time_alignment: false
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "metadata_only"
+    notes: "Repository page verified; source data terms should be reviewed before use."
+  global_iron_steel_assets:
+    name: "Global Database of Iron and Steel Production Assets"
+    domain: "metadata_topology"
+    priority: "knowledge_graph_metadata"
+    primary_url: ""
+    secondary_urls: []
+    doi: ""
+    license: "Unknown - verify before use"
+    access_type: "unknown"
+    expected_time_resolution: "Static asset metadata"
+    spatial_scope: "Global iron and steel production assets"
+    expected_variables:
+      - "steel production assets"
+      - "location"
+      - "capacity"
+      - "technology"
+    task1_relevance: "Candidate steel-asset metadata for later knowledge graph work after verification."
+    supports_outlier_detection: false
+    supports_missing_value_reconstruction: false
+    supports_time_alignment: false
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "blocked"
+    notes: "Blocked until official source, DOI, and redistribution terms are verified."
+  global_iron_steel_tracker:
+    name: "Global Iron and Steel Tracker"
+    domain: "metadata_topology"
+    priority: "knowledge_graph_metadata"
+    primary_url: "https://globalenergymonitor.org/projects/global-steel-plant-tracker/"
+    secondary_urls: []
+    doi: ""
+    license: "See Global Energy Monitor data terms"
+    access_type: "manual_download"
+    expected_time_resolution: "Static plant and project metadata"
+    spatial_scope: "Global steel plants and projects"
+    expected_variables:
+      - "plant metadata"
+      - "capacity"
+      - "status"
+      - "technology"
+      - "location"
+    task1_relevance: "Strong later knowledge-graph source for steel-load entity context."
+    supports_outlier_detection: false
+    supports_missing_value_reconstruction: false
+    supports_time_alignment: false
+    has_quality_labels: false
+    has_event_labels: true
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_manual"
+    notes: "Manual terms review and download workflow required."
+  pypsa_eur:
+    name: "PyPSA-Eur"
+    domain: "metadata_topology"
+    priority: "knowledge_graph_metadata"
+    primary_url: "https://pypsa-eur.readthedocs.io/"
+    secondary_urls:
+      - "https://github.com/PyPSA/pypsa-eur"
+    doi: ""
+    license: "Open-source workflow; input data licenses vary"
+    access_type: "manual_download"
+    expected_time_resolution: "Workflow-specific network and time-series data"
+    spatial_scope: "European power system model"
+    expected_variables:
+      - "network topology"
+      - "generators"
+      - "loads"
+      - "renewable profiles"
+    task1_relevance: "Later topology and source-load mapping reference, not a raw industrial-load source."
+    supports_outlier_detection: false
+    supports_missing_value_reconstruction: false
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_manual"
+    notes: "Workflow setup and upstream license review required."
+  gridsfm_us_power_grid:
+    name: "GridSFM US Power Grid Dataset"
+    domain: "metadata_topology"
+    priority: "knowledge_graph_metadata"
+    primary_url: "https://github.com/microsoft/GridSFM"
+    secondary_urls: []
+    doi: ""
+    license: "See repository license"
+    access_type: "direct_download"
+    expected_time_resolution: "Static grid topology and metadata"
+    spatial_scope: "United States power grid"
+    expected_variables:
+      - "grid topology"
+      - "substations"
+      - "lines"
+      - "power infrastructure metadata"
+    task1_relevance: "Later knowledge-graph and topology context for source/load relationships."
+    supports_outlier_detection: false
+    supports_missing_value_reconstruction: false
+    supports_time_alignment: false
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "metadata_only"
+    notes: "Repository page verified; not downloaded by default."
+  scigrid:
+    name: "SciGRID"
+    domain: "metadata_topology"
+    priority: "knowledge_graph_metadata"
+    primary_url: "https://www.power.scigrid.de/"
+    secondary_urls: []
+    doi: ""
+    license: "See SciGRID license terms"
+    access_type: "direct_download"
+    expected_time_resolution: "Static grid topology"
+    spatial_scope: "Power transmission networks"
+    expected_variables:
+      - "network topology"
+      - "nodes"
+      - "lines"
+    task1_relevance: "Later topology reference for source-load knowledge graph construction."
+    supports_outlier_detection: false
+    supports_missing_value_reconstruction: false
+    supports_time_alignment: false
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: true
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "metadata_only"
+    notes: "Not downloaded by default; license terms should be reviewed before redistribution."
+  openstef_liander:
+    name: "OpenSTEF / Liander benchmark"
+    domain: "benchmark_proxy"
+    priority: "knowledge_graph_metadata"
+    primary_url: "https://github.com/OpenSTEF/openstef"
+    secondary_urls: []
+    doi: ""
+    license: "Mozilla Public License 2.0 for OpenSTEF code; dataset terms must be verified"
+    access_type: "manual_download"
+    expected_time_resolution: "Forecasting benchmark specific"
+    spatial_scope: "Distribution load forecasting benchmark context"
+    expected_variables:
+      - "load"
+      - "forecasting features"
+      - "weather"
+    task1_relevance: "Benchmark proxy for load forecasting and missingness workflows; not steel-specific."
+    supports_outlier_detection: true
+    supports_missing_value_reconstruction: true
+    supports_time_alignment: true
+    has_quality_labels: false
+    has_event_labels: false
+    has_equipment_metadata: false
+    default_download: false
+    max_default_download_size_mb: null
+    local_status: "skipped_manual"
+    notes: "Manual dataset selection and terms verification required."

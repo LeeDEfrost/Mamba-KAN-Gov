@@ -1,0 +1,53 @@
+point_missing_light:
+  type: "point"
+  missing_rate: 0.01
+  random_seed: 42
+
+point_missing_medium:
+  type: "point"
+  missing_rate: 0.05
+  random_seed: 43
+
+block_missing_medium:
+  type: "block"
+  block_count: 20
+  min_block_length: 4
+  max_block_length: 48
+  random_seed: 44
+
+communication_dropout_periodic:
+  type: "periodic_dropout"
+  period: "7D"
+  dropout_length: "2h"
+  random_seed: 45
+
+sensor_channel_missing:
+  type: "channel"
+  channel_missing_rate: 0.10
+  random_seed: 46
+
+spatial_block_missing:
+  type: "spatial_block"
+  entity_missing_rate: 0.10
+  min_duration: "2h"
+  max_duration: "24h"
+  random_seed: 47
+
+weather_station_dropout:
+  type: "station_dropout"
+  station_missing_rate: 0.15
+  min_duration: "6h"
+  max_duration: "72h"
+  random_seed: 48
+
+masked_reconstruction_random:
+  type: "masked_reconstruction_random"
+  mask_rate: 0.15
+  random_seed: 49
+
+masked_reconstruction_block:
+  type: "masked_reconstruction_block"
+  mask_rate: 0.15
+  min_block_length: 4
+  max_block_length: 24
+  random_seed: 50

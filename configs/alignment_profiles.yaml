@@ -1,0 +1,34 @@
+steel_15min:
+  target_frequency: "15min"
+  timestamp_column: "timestamp"
+  timezone_policy: "preserve_local_and_store_timezone"
+  aggregation:
+    active_energy: "sum"
+    reactive_energy: "sum"
+    power_factor: "mean"
+    categorical: "last"
+  max_gap_before_flagging: "45min"
+
+source_weather_hourly:
+  target_frequency: "1h"
+  timestamp_column: "timestamp"
+  timezone_policy: "convert_to_utc"
+  aggregation:
+    power: "mean"
+    energy: "sum"
+    wind_speed: "mean"
+    wind_direction: "circular_mean"
+    irradiance: "mean"
+    temperature: "mean"
+    precipitation: "sum"
+  max_gap_before_flagging: "3h"
+
+pretraining_hourly:
+  target_frequency: "1h"
+  timestamp_column: "timestamp"
+  timezone_policy: "convert_to_utc_when_possible"
+  aggregation:
+    electricity: "sum"
+    power: "mean"
+    weather: "mean"
+  max_gap_before_flagging: "6h"

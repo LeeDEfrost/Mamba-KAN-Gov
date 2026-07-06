@@ -1,0 +1,80 @@
+spike:
+  type: "spike"
+  affected_rate: 0.005
+  magnitude_std_multiplier: 5.0
+  random_seed: 101
+
+drop:
+  type: "drop"
+  affected_rate: 0.005
+  drop_fraction: 0.80
+  random_seed: 102
+
+stuck_at_constant:
+  type: "stuck_at_constant"
+  block_count: 10
+  min_block_length: 4
+  max_block_length: 48
+  random_seed: 103
+
+drift:
+  type: "drift"
+  block_count: 5
+  min_block_length: 24
+  max_block_length: 168
+  max_drift_fraction: 0.30
+  random_seed: 104
+
+scaling_error:
+  type: "scaling_error"
+  affected_rate: 0.01
+  scale_choices:
+    - 0.1
+    - 10.0
+    - 1000.0
+  random_seed: 105
+
+timestamp_shift:
+  type: "timestamp_shift"
+  affected_rate: 0.01
+  shift_steps:
+    - -1
+    - 1
+    - 4
+    - -4
+  random_seed: 106
+
+wind_power_spike:
+  type: "spike"
+  target_variables:
+    - "wind_power"
+  affected_rate: 0.005
+  magnitude_std_multiplier: 4.0
+  random_seed: 107
+
+wind_power_drop:
+  type: "drop"
+  target_variables:
+    - "wind_power"
+  affected_rate: 0.005
+  drop_fraction: 0.90
+  random_seed: 108
+
+pv_forecast_residual_spike:
+  type: "forecast_residual_spike"
+  actual_variable: "pv_power_actual"
+  forecast_variable: "pv_power_forecast"
+  affected_rate: 0.005
+  residual_multiplier: 5.0
+  random_seed: 109
+
+weather_sensor_drift:
+  type: "drift"
+  target_variables:
+    - "temperature"
+    - "wind_speed"
+    - "pressure"
+  block_count: 5
+  min_block_length: 24
+  max_block_length: 168
+  random_seed: 110

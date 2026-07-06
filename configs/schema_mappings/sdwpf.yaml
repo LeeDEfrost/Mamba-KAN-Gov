@@ -1,0 +1,59 @@
+dataset_id: sdwpf
+keep_unmapped: false
+raw_timestamp_columns:
+  - timestamp
+  - time
+  - PatvTime
+timestamp_construction:
+  method: "parse_datetime_column"
+  datetime_column: "timestamp"
+  fallback_columns:
+    - "time"
+    - "PatvTime"
+  timezone: "Asia/Shanghai"
+entity:
+  entity_id_column: "TurbID"
+  entity_type: "wind_turbine"
+location:
+  latitude_column: "latitude"
+  longitude_column: "longitude"
+raw_to_standard:
+  Patv:
+    variable: "wind_power"
+    unit: "kW"
+  active_power:
+    variable: "wind_power"
+    unit: "kW"
+  Wspd:
+    variable: "wind_speed"
+    unit: "m/s"
+  wind_speed:
+    variable: "wind_speed"
+    unit: "m/s"
+  Wdir:
+    variable: "wind_direction"
+    unit: "degree"
+  wind_direction:
+    variable: "wind_direction"
+    unit: "degree"
+  Ndir:
+    variable: "nacelle_direction"
+    unit: "degree"
+  nacelle_direction:
+    variable: "nacelle_direction"
+    unit: "degree"
+  Etmp:
+    variable: "temperature"
+    unit: "degC"
+  temperature:
+    variable: "temperature"
+    unit: "degC"
+  latitude:
+    variable: "latitude"
+    unit: "degree"
+  longitude:
+    variable: "longitude"
+    unit: "degree"
+quality_flags:
+  default: "observed"
+

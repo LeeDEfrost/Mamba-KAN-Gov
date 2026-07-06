@@ -1,0 +1,50 @@
+dataset_id: "era5_gwangyang"
+source: "era5_single_levels"
+site_id: "uci_steel_gwangyang"
+target_dataset: "uci_steel"
+timezone: "Asia/Seoul"
+
+area:
+  north: 35.25
+  south: 34.65
+  west: 127.35
+  east: 128.05
+
+variables:
+  - "2m_temperature"
+  - "2m_dewpoint_temperature"
+  - "surface_pressure"
+  - "total_cloud_cover"
+  - "total_precipitation"
+  - "10m_u_component_of_wind"
+  - "10m_v_component_of_wind"
+  - "surface_solar_radiation_downwards"
+
+download:
+  provider: "cdsapi"
+  requires_credentials: true
+  credentials_note: "Requires Copernicus CDS account and local CDS API credentials."
+  output_format: "netcdf"
+  raw_filename: "era5_gwangyang_hourly.nc"
+  parquet_filename: "era5_gwangyang_hourly.parquet"
+  max_expected_size_mb: 500
+  fail_if_estimated_size_above_mb: 2000
+
+date_range:
+  infer_from_dataset: "uci_steel"
+  timestamp_column: "date"
+  fallback: null
+
+postprocessing:
+  spatial_reduction: "nearest_to_site"
+  target_frequency: "1h"
+  output_timezone: "Asia/Seoul"
+  derived_features:
+    - "temperature_c"
+    - "dewpoint_c"
+    - "wind_speed_10m"
+    - "wind_direction_10m_deg"
+    - "relative_humidity_percent"
+    - "precipitation_mm"
+    - "cloud_cover_fraction"
+    - "solar_radiation_wh_m2"

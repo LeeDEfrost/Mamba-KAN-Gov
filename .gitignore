@@ -1,0 +1,59 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and build output
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Local notebooks and editor files
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Data files: keep only directory markers
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/metadata/*
+!data/metadata/.gitkeep
+!data/metadata/*.json
+
+# Common large data and binary artifacts
+outputs/
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.nc
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.pkl
+*.joblib
+*.pt
+*.ckpt
+*.npz
+
+# Generated large-data reports
+reports/quality_profiles/
+reports/large_data/
+reports/profile_*.json
+reports/profile_*.md

@@ -1,0 +1,12 @@
+uci_steel_gwangyang:
+  site_name: "Daewoo Steel Gwangyang"
+  dataset_id: "uci_steel"
+  country: "South Korea"
+  city: "Gwangyang"
+  latitude: 34.9407
+  longitude: 127.6959
+  coordinate_quality: "city_level_approximation"
+  timezone: "Asia/Seoul"
+  notes:
+    - "The UCI dataset states that the data are from Daewoo Steel Co. Ltd in Gwangyang, South Korea."
+    - "The coordinates are city-level defaults and should be overridden if a verified plant coordinate becomes available."

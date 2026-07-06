@@ -1,0 +1,59 @@
+dataset_id: noaa_isd
+keep_unmapped: false
+raw_timestamp_columns:
+  - timestamp
+  - date
+  - datetime
+timestamp_construction:
+  method: "parse_datetime_column"
+  datetime_column: "timestamp"
+  fallback_columns:
+    - "date"
+    - "datetime"
+  timezone: "UTC"
+entity:
+  entity_id_column: "station_id"
+  entity_type: "weather_station"
+location:
+  latitude_column: "latitude"
+  longitude_column: "longitude"
+raw_to_standard:
+  station_id:
+    variable: "station_id"
+    unit: "category"
+  latitude:
+    variable: "latitude"
+    unit: "degree"
+  longitude:
+    variable: "longitude"
+    unit: "degree"
+  wind_speed:
+    variable: "wind_speed"
+    unit: "m/s"
+  wind_direction:
+    variable: "wind_direction"
+    unit: "degree"
+  temperature:
+    variable: "temperature"
+    unit: "degC"
+  dew_point:
+    variable: "dew_point"
+    unit: "degC"
+  sea_level_pressure:
+    variable: "sea_level_pressure"
+    unit: "hPa"
+  station_pressure:
+    variable: "station_pressure"
+    unit: "hPa"
+  visibility:
+    variable: "visibility"
+    unit: "m"
+  precipitation:
+    variable: "precipitation"
+    unit: "mm"
+  quality_flag_original:
+    variable: "original_quality_flag"
+    unit: "category"
+quality_flags:
+  default: "observed"
+

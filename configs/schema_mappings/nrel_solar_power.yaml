@@ -1,0 +1,50 @@
+dataset_id: nrel_solar_power
+keep_unmapped: false
+raw_timestamp_columns:
+  - timestamp
+  - time
+  - datetime
+timestamp_construction:
+  method: "parse_datetime_column"
+  datetime_column: "timestamp"
+  fallback_columns:
+    - "time"
+    - "datetime"
+  timezone: "UTC"
+entity:
+  entity_id_column: "plant_id"
+  entity_type: "pv_plant"
+location:
+  latitude_column: "latitude"
+  longitude_column: "longitude"
+raw_to_standard:
+  actual_power:
+    variable: "pv_power_actual"
+    unit: "MW"
+  actual_5min:
+    variable: "pv_power_actual"
+    unit: "MW"
+  day_ahead_forecast:
+    variable: "pv_power_day_ahead_forecast"
+    unit: "MW"
+  forecast_day_ahead:
+    variable: "pv_power_day_ahead_forecast"
+    unit: "MW"
+  four_hour_ahead_forecast:
+    variable: "pv_power_4h_ahead_forecast"
+    unit: "MW"
+  forecast_4h_ahead:
+    variable: "pv_power_4h_ahead_forecast"
+    unit: "MW"
+  capacity:
+    variable: "pv_capacity"
+    unit: "MW"
+  latitude:
+    variable: "latitude"
+    unit: "degree"
+  longitude:
+    variable: "longitude"
+    unit: "degree"
+quality_flags:
+  default: "observed"
+

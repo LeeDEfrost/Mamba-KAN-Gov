@@ -1,0 +1,41 @@
+dataset_id: buildingsbench
+keep_unmapped: false
+raw_timestamp_columns:
+  - timestamp
+  - time
+timestamp_construction:
+  method: "parse_datetime_column"
+  datetime_column: "timestamp"
+  fallback_columns:
+    - "time"
+  timezone: "dataset_local_or_explicit_unknown"
+entity:
+  entity_id_column: "building_id"
+  entity_type: "building_load"
+metadata_columns:
+  meter_id_column: "meter_id"
+  building_type_column: "building_type"
+  site_id_column: "site_id"
+  weather_station_id_column: "weather_station_id"
+raw_to_standard:
+  electricity:
+    variable: "electricity_meter_reading"
+    unit: "kWh"
+  meter_reading:
+    variable: "electricity_meter_reading"
+    unit: "kWh"
+  building_type:
+    variable: "building_type"
+    unit: "category"
+  site_id:
+    variable: "site_id"
+    unit: "category"
+  meter_id:
+    variable: "meter_id"
+    unit: "category"
+  weather_station_id:
+    variable: "weather_station_id"
+    unit: "category"
+quality_flags:
+  default: "observed"
+

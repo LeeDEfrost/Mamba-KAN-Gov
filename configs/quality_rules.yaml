@@ -1,0 +1,29 @@
+version: 1
+
+missing_values:
+  missing_ratio_warning_threshold: 0.05
+  missing_ratio_error_threshold: 0.2
+
+timestamps:
+  duplicate_timestamp_rule: warn
+  require_monotonic_increasing: true
+
+constant_runs:
+  enabled: true
+  min_run_length: 6
+
+negative_values:
+  enabled: true
+  action: warn
+  variable_keywords:
+    - power
+    - energy
+    - generation
+    - load
+
+extreme_quantiles:
+  enabled: true
+  action: warn
+  lower_quantile: 0.001
+  upper_quantile: 0.999
+
