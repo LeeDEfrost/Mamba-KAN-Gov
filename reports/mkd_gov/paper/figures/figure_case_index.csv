@@ -1,2 +1,2 @@
 timestamp,gamma,target_variable,selection
-2018-12-25 15:15:00+09:00,0.0,P_kW,highest_score_true_positive_if_available
+2018-12-15 14:45:00+09:00,0.0,P_kW,highest_score_true_positive_if_available

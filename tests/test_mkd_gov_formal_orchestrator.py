@@ -2,8 +2,13 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from scripts.run_mkd_gov_formal_experiments import (
     STAGE_ORDER,
+    _append_metadata_to_stage_reports,
+    _ensure_guided_condition_files,
+    _stage_training_mode,
     formal_dirs,
     run_stage,
     stage_sequence,
@@ -43,6 +48,7 @@ def test_resume_skips_accepted_stage(tmp_path):
 def test_all_stage_order_matches_formal_sequence():
     assert stage_sequence("all") == list(STAGE_ORDER)
     assert stage_sequence("mamba") == ["mamba"]
+    assert stage_sequence("all").index("conditions") < stage_sequence("all").index("diffusion")
 
 
 def test_dry_run_does_not_overwrite_validation_outputs(tmp_path):
@@ -61,6 +67,71 @@ def test_dry_run_does_not_overwrite_validation_outputs(tmp_path):
     joined = " ".join(" ".join(record.command) for record in records)
     assert "outputs/mkd_gov/checkpoints" not in joined
     assert str(tmp_path / "formal" / "seed_0") in joined
+
+
+def test_kan_audit_command_uses_report_file_argument(tmp_path):
+    config = _config(tmp_path)
+
+    records = run_stage(
+        "kan",
+        config=config,
+        config_path=tmp_path / "formal.yaml",
+        seeds=[0],
+        device="cpu",
+        resume=False,
+        dry_run=True,
+    )
+    audit_command = records[-1].command
+
+    assert "--report" in audit_command
+    assert "--report-dir" not in audit_command
+    assert audit_command[audit_command.index("--report") + 1].endswith(
+        "kan_explanation_audit.md",
+    )
+
+
+def test_training_stages_use_formal_training_mode():
+    assert _stage_training_mode("mamba") == "formal_training"
+    assert _stage_training_mode("kan") == "formal_training"
+    assert _stage_training_mode("diffusion") == "formal_training"
+    assert _stage_training_mode("fusion") == "formal_evaluation"
+
+
+def test_mamba_report_gets_paper_level_metadata(tmp_path):
+    config = _config(tmp_path)
+    dirs = formal_dirs(config, seed=0)
+    dirs.reports.mkdir(parents=True)
+    report = dirs.reports / "mamba_baseline_acceptance_report.md"
+    report.write_text("# Report\n\n- Accepted: yes\n", encoding="utf-8")
+    metadata = {
+        "training_mode": "formal_training",
+        "paper_level_result": True,
+        "random_seed": 0,
+        "max_epochs": 100,
+        "device": "cpu",
+        "accepted": True,
+        "output_files": ["out.parquet"],
+    }
+
+    _append_metadata_to_stage_reports("mamba", dirs, metadata)
+
+    text = report.read_text(encoding="utf-8")
+    assert "training_mode = formal_training" in text
+    assert "paper_level_result = true" in text
+
+
+def test_diffusion_requires_guided_condition_files(tmp_path):
+    config = _config(tmp_path)
+    dirs = formal_dirs(config, seed=0)
+    dirs.features.mkdir(parents=True)
+
+    with pytest.raises(FileNotFoundError, match="stage conditions"):
+        _ensure_guided_condition_files(dirs)
+
+    (dirs.features / "guided_conditions_mamba.npz").write_bytes(b"x")
+    (dirs.features / "guided_conditions_mamba_kan.npz").write_bytes(b"x")
+
+    _ensure_guided_condition_files(dirs)
 
 
 def _config(tmp_path):

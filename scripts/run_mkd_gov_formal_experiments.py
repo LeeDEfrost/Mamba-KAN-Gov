@@ -33,6 +33,7 @@ from steelpark_data_quality.mkd_gov.paper_artifacts import (  # noqa: E402
 STAGE_ORDER = ("mamba", "mad", "kan", "fusion", "conditions", "diffusion", "physics", "paper")
 USER_STAGE_ORDER = ("mamba", "kan", "fusion", "conditions", "diffusion", "physics", "paper")
 STAGE_CHOICES = ("all", *STAGE_ORDER)
+TRAINING_STAGES = {"mamba", "kan", "diffusion"}
 
 
 @dataclass(frozen=True)
@@ -300,8 +301,8 @@ def _run_kan(
             config["data"]["events_path"],
             "--table-dir",
             str(dirs.tables),
-            "--report-dir",
-            str(dirs.reports),
+            "--report",
+            str(dirs.reports / "kan_explanation_audit.md"),
         ],
     ]
     return _execute_commands("kan", seed, commands, dry_run=dry_run)
@@ -376,6 +377,8 @@ def _run_diffusion(
     dry_run: bool,
 ) -> list[CommandRecord]:
     guided_config, diffusion_config = _write_guided_configs(config, seed=seed, dirs=dirs)
+    if not dry_run:
+        _ensure_guided_condition_files(dirs)
     commands = [
         [
             sys.executable,
@@ -652,9 +655,11 @@ def _write_stage_metadata(
     device: str,
 ) -> None:
     max_epochs = _stage_max_epochs(stage, config)
+    _assert_stage_reports_accepted(stage, dirs)
+    accepted = True
     metadata = build_formal_metadata(
         stage=stage,
-        training_mode=f"formal_{stage}",
+        training_mode=_stage_training_mode(stage),
         paper_level_result=True,
         random_seed=seed,
         max_epochs=max_epochs,
@@ -668,9 +673,15 @@ def _write_stage_metadata(
             config["data"]["events_path"],
         ],
         output_files=_stage_outputs(stage, dirs),
-        accepted=True,
+        accepted=accepted,
     )
     write_metadata(dirs.reports / f"{stage}_formal_metadata.json", metadata)
+    _append_metadata_to_stage_reports(stage, dirs, metadata)
+
+
+def _stage_training_mode(stage: str) -> str:
+    """Return paper-facing training mode for formal metadata."""
+    return "formal_training" if stage in TRAINING_STAGES else "formal_evaluation"
 
 
 def _stage_max_epochs(stage: str, config: dict[str, Any]) -> int:
@@ -702,6 +713,90 @@ def _stage_outputs(stage: str, dirs: FormalDirs) -> list[Path]:
     return patterns.get(stage, [])
 
 
+def _stage_report_paths(stage: str, dirs: FormalDirs) -> list[Path]:
+    reports = {
+        "mamba": [dirs.reports / "mamba_baseline_acceptance_report.md"],
+        "kan": [dirs.reports / "kan_acceptance_report.md"],
+        "fusion": [dirs.reports / "mamba_kan_fusion_acceptance_report.md"],
+        "conditions": [dirs.reports / "guided_condition_acceptance_report.md"],
+        "diffusion": [
+            dirs.reports / "diffusion_only_acceptance_report.md",
+            dirs.reports / "guided_diffusion_acceptance_report.md",
+        ],
+        "physics": [dirs.reports / "physical_projection_acceptance_report.md"],
+    }
+    return reports.get(stage, [])
+
+
+def _assert_stage_reports_accepted(stage: str, dirs: FormalDirs) -> None:
+    """Fail the formal run if required acceptance reports are missing or rejected."""
+    missing_or_rejected = [
+        path
+        for path in _stage_report_paths(stage, dirs)
+        if not _report_is_accepted(path)
+    ]
+    if missing_or_rejected:
+        formatted = ", ".join(str(path) for path in missing_or_rejected)
+        msg = f"Formal stage {stage} did not pass acceptance report checks: {formatted}"
+        raise RuntimeError(msg)
+
+
+def _report_is_accepted(path: Path) -> bool:
+    if not path.exists():
+        return False
+    text = path.read_text(encoding="utf-8").lower()
+    return "accepted: yes" in text or "accepted = yes" in text
+
+
+def _append_metadata_to_stage_reports(stage: str, dirs: FormalDirs, metadata: dict[str, Any]) -> None:
+    """Append common formal metadata to stage acceptance report markdown files."""
+    section = _formal_metadata_markdown(metadata)
+    for path in _stage_report_paths(stage, dirs):
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        marker = "\n## Formal Run Metadata\n"
+        if marker in text:
+            text = text.split(marker, maxsplit=1)[0].rstrip() + "\n"
+        else:
+            text = text.rstrip() + "\n"
+        path.write_text(text + section, encoding="utf-8")
+
+
+def _formal_metadata_markdown(metadata: dict[str, Any]) -> str:
+    output_lines = "\n".join(f"  - `{path}`" for path in metadata["output_files"])
+    if not output_lines:
+        output_lines = "  - none"
+    return (
+        "\n## Formal Run Metadata\n\n"
+        f"- training_mode = {metadata['training_mode']}\n"
+        f"- paper_level_result = {str(metadata['paper_level_result']).lower()}\n"
+        f"- random_seed = {metadata['random_seed']}\n"
+        f"- max_epochs = {metadata['max_epochs']}\n"
+        f"- device = {metadata['device']}\n"
+        f"- accepted = {_yes_no(bool(metadata['accepted']))}\n"
+        "- output_files:\n"
+        f"{output_lines}\n"
+    )
+
+
+def _ensure_guided_condition_files(dirs: FormalDirs) -> None:
+    """Require seed-specific guided conditions before guided diffusion evaluation."""
+    required = [
+        dirs.features / "guided_conditions_mamba.npz",
+        dirs.features / "guided_conditions_mamba_kan.npz",
+    ]
+    missing = [path for path in required if not path.exists()]
+    if missing:
+        formatted = ", ".join(str(path) for path in missing)
+        msg = (
+            "Guided diffusion requires seed-specific condition files. "
+            "Run `--stage conditions` for this seed before `--stage diffusion`. "
+            f"Missing: {formatted}"
+        )
+        raise FileNotFoundError(msg)
+
+
 def _stage_metadata_accepted(path: Path) -> bool:
     if not path.exists():
         return False
@@ -720,6 +815,10 @@ def _ensure_dirs(dirs: FormalDirs) -> None:
 def _write_yaml(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
+
+
+def _yes_no(value: bool) -> str:
+    return "yes" if value else "no"
 
 
 if __name__ == "__main__":
